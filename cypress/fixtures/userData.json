@@ -1,4 +1,6 @@
+
 {
+  "createUser": {
   "username": "arsenal123",
   "gender": "Male",
   "phone": "9876456723",
@@ -6,4 +8,10 @@
   "dob": "2012-07-21",
   "password": "arsenal@123",
   "confirmpassword": "arsenal@123"
+  },
+  "updateUser": {
+    "username": "updated_user",
+    "email": "updated_user@example.com",
+    "phone": "9811111111"
+  }
 }
