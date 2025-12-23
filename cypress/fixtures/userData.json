@@ -1,0 +1,16 @@
+{
+  "baseUrl": "https://61c007e6b25c3a00173f4ffe.mockapi.io/signup-users",
+  "createUser": {
+    "username": "arsenal123",
+    "gender": "Male",
+    "phone": "9876456723",
+    "email": "arsenal@example.com",
+    "dob": "2012-07-21",
+    "password": "arsenal@123"
+  },
+  "updateUser": {
+    "username": "updated_user",
+    "email": "updated_user@example.com",
+    "phone": "9811111111"
+  }
+}
