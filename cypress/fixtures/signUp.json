@@ -1,0 +1,16 @@
+{
+  "validUser": {
+    "name": "Dummy",
+    "gender": "Male",
+    "dob": "2000-04-12",
+    "phone": "9845678367",
+    "email": "dummy@gmail.com"
+  },
+  "invalidUser": {
+    "name": "Dummy",
+    "gender": "Male",
+    "dob": "2000-04-12",
+    "phone": "9845678367",
+    "email": "dummy"
+  }
+}
