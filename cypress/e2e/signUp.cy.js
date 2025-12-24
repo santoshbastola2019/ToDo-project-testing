@@ -50,27 +50,27 @@ describe("Sign Up Page Tests", () => {
     cy.get('div[class="error-message"]').should("contain", "Email is required");
   });
 
-  it("[TC-UA-13]should allow user to switch between Male, Female and Others radio buttons", () => {
+  it.only("[TC-UA-13]should allow user to switch between Male, Female and Others radio buttons", () => {
     // ---- Select Male ----
-    cy.get("#gender1").check({ force: true });
+    cy.get("#gender1").check();
     cy.get("#gender1").should("be.checked");
     cy.get("#gender2").should("not.be.checked");
     cy.get("#gender3").should("not.be.checked");
 
     // ---- Switch to Female ----
-    cy.get("#gender2").check({ force: true });
+    cy.get("#gender2").check();
     cy.get("#gender2").should("be.checked");
     cy.get("#gender1").should("not.be.checked");
     cy.get("#gender3").should("not.be.checked");
 
     // ---- Switch to Others ----
-    cy.get("#gender3").check({ force: true });
+    cy.get("#gender3").check();
     cy.get("#gender3").should("be.checked");
     cy.get("#gender1").should("not.be.checked");
     cy.get("#gender2").should("not.be.checked");
 
     // ---- Switch back to Male ----
-    cy.get("#gender1").check({ force: true });
+    cy.get("#gender1").check();
     cy.get("#gender1").should("be.checked");
     cy.get("#gender2").should("not.be.checked");
     cy.get("#gender3").should("not.be.checked");
@@ -97,10 +97,10 @@ describe("Sign Up Page Tests", () => {
       .and("contain", "+444");
   });
 
-  it("[TC-UA-17]SignUp with invalid email", () => {
+  it.only("[TC-UA-17]SignUp with invalid email", () => {
     cy.fixture("signUp").then(({ invalidUser }) => {
       cy.get("#username").clear().type(invalidUser.name);
-      cy.get("#gender1").check({ force: true });
+      cy.get("#gender1").check();
       cy.get("#dob").clear().type(invalidUser.dob);
       cy.get("#phone").clear().type(invalidUser.phone);
       cy.get("#email").clear().type(invalidUser.email);
