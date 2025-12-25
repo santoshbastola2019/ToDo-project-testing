@@ -136,7 +136,7 @@ describe("Dashboard Test Cases", () => {
     cy.get("div.profile-icon").should("be.visible").click({ force: false });
   });
 
-  it.only("[TC-DASH-08] User can see Delete options for a task", () => {
+  it("[TC-DASH-08] User can see Delete options for a task", () => {
     cy.get(".task-features").first().click();
     cy.get('mat-dialog-container[aria-modal="true"]').should(
       "contain",

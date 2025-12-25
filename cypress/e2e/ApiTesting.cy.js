@@ -4,6 +4,7 @@ describe("API Testing CRUD with single fixture file", () => {
 
   before(() => {
     cy.fixture("userData").then((data) => {
+      cy.log(data);
       userData = data;
       cy.request({
         method: "POST",
