@@ -13,7 +13,7 @@ describe("Set Password Page", () => {
     cy.goToSetPasswordPage("validUser");
   });
 
-  it.only("[TC-UA-19] should allow user to set new password with valid and matching values", () => {
+  it("[TC-UA-19] should allow user to set new password with valid and matching values", () => {
     cy.setPassword("valid");
     cy.get('app-button[text="Set Password"]').click();
     cy.get("#toast-container").should("contain", "password set");
