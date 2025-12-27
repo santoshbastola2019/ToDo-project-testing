@@ -94,7 +94,6 @@ describe("Dashboard Test Cases", () => {
         .parent()
         .find(".data-count")
         .should("contain.text", overdueCount);
-      cy.log(todayCount, upcomingCount, overdueCount);
     });
   });
 
