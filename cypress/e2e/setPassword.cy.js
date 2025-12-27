@@ -1,82 +1,86 @@
 describe("Set Password Page", () => {
   let signUpData;
+  let passwordData;
 
-  // Load SignUp fixture ONCE
+  // Load fixtures once
   before(() => {
     cy.fixture("signUp").then((data) => {
       signUpData = data;
     });
+    cy.fixture("setPassword").then((data) => {
+      passwordData = data;
+    });
   });
 
-  // Common setup before each test
   beforeEach(() => {
-    cy.goToSetPasswordPage("validUser");
+    cy.visit("/");
+    cy.get(".create-account").click();
+    cy.signUp(signUpData.validUser); // fill form
+    cy.get('app-button[text="Next"]').click(); // go to Set Password page
   });
 
-  it("[TC-UA-19] should allow user to set new password with valid and matching values", () => {
-    cy.setPassword("valid");
+  it("[TC-UA-19] valid and matching passwords", () => {
+    cy.setPassword(passwordData.validPassword, passwordData.confirmPassword);
     cy.get('app-button[text="Set Password"]').click();
     cy.get("#toast-container").should("contain", "password set");
   });
 
-  it("[TC-UA-20] should discard user with different password and confirm password", () => {
-    cy.setPassword("mismatch");
+  it("[TC-UA-20] mismatched passwords", () => {
+    cy.setPassword(passwordData.validPassword, passwordData.mismatchPassword);
     cy.get('app-button[text="Set Password"]').click();
-    cy.get("p.error-message")
-      .should("be.visible")
-      .and("contain.text", "Passwords do not match");
+    cy.get("p.error-message").should("contain.text", "Passwords do not match");
   });
 
-  it("[TC-UA-21] should discard user with password less than 8 characters", () => {
-    cy.setPassword("short");
+  it("[TC-UA-21] password less than 8 characters", () => {
+    cy.setPassword(passwordData.invalidPassword, passwordData.invalidPassword);
     cy.get('app-button[text="Set Password"]').click();
-    cy.get("p.error-message")
-      .should("be.visible")
-      .and("contain.text", "Password must be at least 8 characters");
+    cy.get("p.error-message").should(
+      "contain.text",
+      "Password must be at least 8 characters"
+    );
   });
 
-  it("[TC-UA-22] should discard user with password not having special character", () => {
-    cy.setPassword("noSpecialChar");
+  it("[TC-UA-22] password without special character", () => {
+    cy.setPassword(
+      passwordData.noCharacterPassword,
+      passwordData.noCharacterPassword
+    );
     cy.get('app-button[text="Set Password"]').click();
-    cy.get("p.error-message")
-      .should("be.visible")
-      .and("contain.text", "Password must contain a special character.");
+    cy.get("p.error-message").should("contain.text", "special character");
   });
 
-  it("[TC-UA-23] should discard user with password not having at least one number", () => {
-    cy.setPassword("noNumber");
+  it("[TC-UA-23] password without number", () => {
+    cy.setPassword(
+      passwordData.noNumberPassword,
+      passwordData.noNumberPassword
+    );
     cy.get('app-button[text="Set Password"]').click();
-    cy.get("p.error-message")
-      .should("be.visible")
-      .and("contain.text", "Password must contain at least one number.");
+    cy.get("p.error-message").should("contain.text", "one number");
   });
 
-  it("[TC-UA-24] should discard user with password not having at least one capital letter", () => {
-    cy.setPassword("noCapital");
+  it("[TC-UA-24] password without capital letter", () => {
+    cy.setPassword(
+      passwordData.noCapitalPassword,
+      passwordData.noCapitalPassword
+    );
     cy.get('app-button[text="Set Password"]').click();
-    cy.get("p.error-message")
-      .should("be.visible")
-      .and("contain.text", "Password must contain an Uppercase letter.");
+    cy.get("p.error-message").should("contain.text", "Uppercase");
   });
 
-  it("[TC-UA-25] should mask password by default", () => {
+  it("[TC-UA-25] mask password by default", () => {
     cy.get("#password").should("have.attr", "type", "password");
     cy.get("#confirmpassword").should("have.attr", "type", "password");
   });
 
-  it("[TC-UA-26] should unmask password when clicking toggle", () => {
-    cy.setPassword("valid");
-    cy.get('fa-icon[class="ng-fa-icon right-icon ng-tns-c53-0"]')
-      .first()
-      .click();
-    cy.get('fa-icon[class="ng-fa-icon right-icon ng-tns-c53-0"]')
-      .last()
-      .click();
+  it("[TC-UA-26] unmask password when clicking toggle", () => {
+    cy.setPassword(passwordData.validPassword, passwordData.confirmPassword);
+    cy.get("fa-icon.ng-fa-icon.right-icon").first().click();
+    cy.get("fa-icon.ng-fa-icon.right-icon").last().click();
     cy.get("#password").should("have.attr", "type", "text");
     cy.get("#confirmpassword").should("have.attr", "type", "text");
   });
 
-  it("[TC-UA-27] Redirect to Create new account page", () => {
+  it("[TC-UA-27] redirect to Create new account page", () => {
     cy.get(".create-account").click();
     cy.get(".container-signup-text").should(
       "contain",

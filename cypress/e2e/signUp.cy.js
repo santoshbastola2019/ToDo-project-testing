@@ -1,46 +1,50 @@
 describe("Sign Up Page Tests", () => {
+  let signUpData;
+
+  before(() => {
+    cy.fixture("signUp").then((data) => {
+      signUpData = data;
+    });
+  });
+
   beforeEach(() => {
     cy.visit("/");
     cy.get(".create-account").click();
   });
 
   it("[TC-UA-10] SignUp with valid user", () => {
-    cy.signUp("validUser");
+    cy.signUp(signUpData.validUser);
 
     cy.get('app-button[text="Next"]').click();
     cy.get(".container-password-text").should("contain", "Set your password");
   });
 
   it("[TC-UA-11] should display all labels, input fields and buttons", () => {
-    // Labels
     cy.contains("Name").should("be.visible");
     cy.contains("Gender").should("be.visible");
     cy.contains("DOB").should("be.visible");
     cy.contains("Phone").should("be.visible");
     cy.contains("Email address").should("be.visible");
 
-    // Input Fields
     cy.get("#username").should("be.visible");
     cy.get("#dob").should("be.visible");
     cy.get("#phone").should("be.visible");
     cy.get("#email").should("be.visible");
 
-    // Gender Radio Buttons
     cy.get("#gender1").should("be.visible");
     cy.get("#gender2").should("be.visible");
     cy.get("#gender3").should("be.visible");
 
-    // Buttons & Links
     cy.get('app-button[text="Next"]').should("be.visible");
     cy.contains("Already have an account").should("be.visible");
     cy.get('a[routerlink="/login"]').should("contain", "Login");
   });
 
   it("[TC-UA-12] SignUp with empty email", () => {
-    cy.signUp("validUser");
+    cy.signUp(signUpData.validUser);
     cy.get("#email").clear();
-    cy.get('app-button[text="Next"]').click();
 
+    cy.get('app-button[text="Next"]').click();
     cy.get("div.error-message").should("contain", "Email is required");
   });
 
@@ -65,7 +69,7 @@ describe("Sign Up Page Tests", () => {
   });
 
   it("[TC-UA-17] SignUp with invalid email", () => {
-    cy.signUp("invalidUser");
+    cy.signUp(signUpData.invalidUser);
 
     cy.get('app-button[text="Next"]').click();
     cy.get("div.error-message").should("contain", "Invalid Pattern");
